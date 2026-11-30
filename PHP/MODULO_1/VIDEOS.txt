@@ -1,0 +1,19 @@
+VIDEO DE APOYO 1: TODO EL MUNDO DEBERÍA SABER PROGRAMAR
+https://youtu.be/sDk1pTDPROI?si=7axFc9d4VaMyckTW
+
+
+VIDEO DE APOYO 2: ¿QUÉ ES UN ALGORITMO?
+https://youtu.be/U3CGMyjzlvM?si=OTaIFDzhOmmW5ehg
+
+VIDEO DE APOYO 3: ¿QUÉ ES PHP?
+https://youtu.be/ykGRYEX0n60?si=G9B8_6oPe4YdNUAk
+
+
+VIDEO DE APOYO 4: ¿QUÉ ES HTML?
+https://youtu.be/_SRWasy7zHU?si=eRGw5pBlbVGaIXtR
+
+
+VIDEO DE APOYO 5: INSTALACIÓN DE XAMPP
+https://youtu.be/BdqsA0DvlZI?si=oFHw3230R_-ewLpU
+
+NOTA: Si no desea usar XAMPP, puede usar Laragon (laragon/www), o Docker.
