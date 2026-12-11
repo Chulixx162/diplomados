@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduflow Dashboard - Glosarios Completos n8n</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Paleta de colores institucional y configuración base según manual de marca */
+        :root {
+            --color-gris: #e4e5e7;
+            --color-amarillo: #cfa044;
+            --color-azul1: #163862;
+            --color-azul2: #075ca0;
+            --bg-gradient-start: #16365d;
+            --bg-gradient-end: #075ca0;
+            
+            --font-family: 'Helvetica Neue', Helvetica, Arial, 'Inter', sans-serif;
+            --sidebar-width: 290px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #f8f9fa;
+            color: #333333;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Panel Izquierdo (Sidebar) */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-logo {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-azul1);
+        }
+
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 24px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 12px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .menu-btn.active {
+            background-color: #ffffff;
+            color: var(--color-azul1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* Panel Derecho (Contenido Principal con Espacio en Blanco Jerárquico) */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 40px 60px;
+            background-color: #fcfdfe;
+        }
+
+        .module-header {
+            max-width: 900px;
+            margin-bottom: 40px;
+        }
+
+        .module-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-azul1);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .module-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555555;
+        }
+
+        /* Pestañas de Navegación de Actividades */
+        .view-tabs {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid var(--color-gris);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 4px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #888888;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--color-azul2);
+        }
+
+        .tab-btn.active {
+            color: var(--color-azul1);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-amarillo);
+            border-radius: 2px;
+        }
+
+        /* Estructuras de las Secciones */
+        .content-section {
+            display: none;
+            max-width: 950px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        /* Cuadrícula Limpia de Glosario */
+        .terms-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .term-card {
+            background-color: #ffffff;
+            border: 1px solid var(--color-gris);
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        .term-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border-color: #d1d3d7;
+        }
+
+        .term-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .term-icon {
+            color: var(--color-azul2);
+            background-color: rgba(7, 92, 160, 0.07);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .term-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-azul1);
+        }
+
+        .term-definition {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #3b3b3b;
+            margin-bottom: 18px;
+        }
+
+        /* Botonera de Asistencia Pedagógica Integrada */
+        .ai-features {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--color-gris);
+            padding-top: 16px;
+        }
+
+        .ai-btn {
+            background-color: #ffffff;
+            border: 1px solid var(--color-gris);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: var(--font-family);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #555555;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .ai-btn:hover {
+            background-color: rgba(207, 160, 68, 0.08);
+            border-color: var(--color-amarillo);
+            color: #b0812b;
+        }
+
+        .ai-response-box {
+            display: none;
+            background-color: #fafbfc;
+            border-left: 3px solid var(--color-amarillo);
+            padding: 16px;
+            margin-top: 14px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444444;
+            animation: slideDown 0.2s ease;
+        }
+
+        /* Tarjetas Didácticas (Flashcards) */
+        .flashcard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            padding: 30px 0;
+        }
+
+        .flashcard {
+            width: 500px;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            border-radius: 16px;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--color-gris);
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background-color: #ffffff;
+            color: var(--color-azul1);
+        }
+
+        .flashcard-front h3 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .flashcard-back {
+            background-color: var(--color-azul1);
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-back p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: var(--color-amarillo);
+            margin-top: 20px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .control-btn {
+            background-color: #ffffff;
+            border: 1px solid var(--color-gris);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-azul1);
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .control-btn:hover {
+            background-color: var(--color-gris);
+        }
+
+        /* Módulos de Evaluación */
+        .quiz-container {
+            background-color: #ffffff;
+            border: 1px solid var(--color-gris);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-amarillo);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .quiz-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-azul1);
+            margin-bottom: 28px;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            background-color: #ffffff;
+            border: 1px solid var(--color-gris);
+            padding: 18px 24px;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #333333;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover {
+            background-color: rgba(7, 92, 160, 0.04);
+            border-color: var(--color-azul2);
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .quiz-results h4 {
+            font-size: 2rem;
+            color: var(--color-azul1);
+            margin-bottom: 14px;
+        }
+
+        .reset-btn {
+            background-color: var(--color-azul1);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--color-azul2);
+        }
+
+        /* Animaciones del Sistema */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Adaptabilidad Móvil */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; padding: 16px; }
+            .main-content { padding: 24px; }
+            .flashcard { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <div class="brand-logo">
+                    <i data-lucide="layers" width="24" height="24"></i>
+                </div>
+                <span class="brand-title">Eduflow n8n</span>
+            </div>
+            <nav class="menu-nav">
+                <button class="menu-btn active" onclick="changeModule(1)">
+                    <i data-lucide="book-open" width="18" height="18"></i> Glosario módulo 1
+                </button>
+                <button class="menu-btn" onclick="changeModule(2)">
+                    <i data-lucide="git-branch" width="18" height="18"></i> Glosario módulo 2
+                </button>
+                <button class="menu-btn" onclick="changeModule(3)">
+                    <i data-lucide="database" width="18" height="18"></i> Glosario módulo 3
+                </button>
+                <button class="menu-btn" onclick="changeModule(4)">
+                    <i data-lucide="cpu" width="18" height="18"></i> Glosario módulo 4
+                </button>
+                <button class="menu-btn" onclick="changeModule(5)">
+                    <i data-lucide="terminal" width="18" height="18"></i> Glosario módulo 5
+                </button>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <span>Diseño instruccional</span>
+            <span>Politécnico Superior de Colombia</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="module-header">
+            <h1 class="module-title" id="main-title">Glosario módulo 1</h1>
+            <p class="module-description" id="main-description">Cargando términos fundamentales...</p>
+        </header>
+
+        <div class="view-tabs">
+            <button class="tab-btn active" onclick="switchView('glosario')">
+                <i data-lucide="list" width="18" height="18"></i> Lista completa de términos
+            </button>
+            <button class="tab-btn" onclick="switchView('flashcards')">
+                <i data-lucide="layers" width="18" height="18"></i> Tarjetas de estudio
+            </button>
+            <button class="tab-btn" onclick="switchView('test')">
+                <i data-lucide="award" width="18" height="18"></i> Autoevaluación
+            </button>
+        </div>
+
+        <section id="section-glosario" class="content-section active">
+            <div class="terms-grid" id="terms-container"></div>
+        </section>
+
+        <section id="section-flashcards" class="content-section">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h3 id="card-term">Término</h3>
+                            <span class="hint-text">Haz clic para voltear</span>
+                        </div>
+                        <div class="flashcard-back">
+                            <p id="card-definition">Definición.</p>
+                            <span class="hint-text" style="color:#ffffff; opacity:0.6;">Haz clic para regresar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="control-btn" onclick="prevCard()"><i data-lucide="chevron-left"></i></button>
+                    <span id="card-index">1 / 1</span>
+                    <button class="control-btn" onclick="nextCard()"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-test" class="content-section">
+            <div class="quiz-container" id="quiz-box"></div>
+        </section>
+    </main>
+
+    <script>
+        // Repositorio de datos unificado con la totalidad de los datos provistos en el archivo de texto
+        const dataGlossary = {
+            1: {
+                title: "Glosario módulo 1",
+                desc: "Los siguientes términos son fundamentales para el estudio de este módulo y del diplomado en general. Se recomienda utilizarlos con precisión en las actividades y el foro.",
+                terms: [
+                    { t: "API (Application Programming Interface)", d: "Interfaz que permite que dos aplicaciones se comuniquen entre sí mediante peticiones HTTP estructuradas. n8n se conecta con cientos de APIs para leer y escribir datos en servicios externos.", s: "Imagina que una API es el mesero de un restaurante: tú (n8n) haces un pedido, el mesero lo lleva a la cocina (el servicio externo) y te trae el resultado. Tú nunca entras a la cocina; solo usas el canal oficial de comunicación.", e: "En un workflow de n8n, el nodo HTTP Request llama a la API de OpenWeatherMap con tu ciudad, recibe un JSON con temperatura y lluvia, y ese dato se usa más adelante para enviar un aviso por correo si va a llover." },
+                    { t: "Canvas", d: "Área de trabajo visual e infinita en n8n donde se construyen, conectan y organizan los nodos de un workflow.", s: "El canvas es como una pizarra infinita donde puedes pegar bloques de construcción (nodos) y unirlos con flechas para dibujar el camino que seguirán tus datos.", e: "Al abrir un workflow nuevo en n8n, el canvas aparece vacío. Arrastras un Schedule Trigger al centro, luego un nodo HTTP Request a su derecha y los conectas: ya tienes la estructura visual de tu automatización." },
+                    { t: "Credencial", d: "Configuración de autenticación (API Key, OAuth2, usuario/contraseña) almacenada de forma cifrada en n8n para conectarse a servicios externos sin exponer tokens en el workflow.", s: "Una credencial es como guardar tu contraseña en el llavero seguro del sistema operativo: la usas cuando la necesitas, pero nadie más puede verla escrita en ningún lado.", e: "Creas una credencial de tipo 'Google OAuth2' una sola vez en n8n con tu Client ID y Client Secret. Luego, todos los nodos de Gmail o Google Drive de tus workflows la reutilizan sin que el token quede visible en el canvas." },
+                    { t: "Expresión", d: "Fragmento de código JavaScript delimitado por {{ }} que se evalúa dinámicamente durante la ejecución del workflow para acceder o transformar datos.", s: "Una expresión es una pequeña instrucción que n8n calcula en el momento justo. Es como decirle: 'no pongas el nombre fijo, pon el nombre que venga en el dato que acabo de recibir'.", e: "En el nodo Send Email, en el campo Asunto escribes: <code>Hola {{ $json.nombre }}, tu pedido {{ $json.id }} está listo</code>. Cuando el workflow corre, n8n reemplaza esas expresiones con los valores reales del ítem actual." },
+                    { t: "Filter", d: "Nodo de n8n que recibe una colección de ítems y solo deja pasar al siguiente nodo aquellos ítems que cumplen la condición definida.", s: "Imagina un colador de cocina: viertes todos los ítems y solo pasan los que cumplen la condición; el resto queda descartado y no continúa por el workflow.", e: "Tienes un workflow que procesa órdenes de compra. Conectas un nodo Filter configurado con la condición <em>estado = 'pendiente'</em>; así, solo las órdenes pendientes llegan al nodo de notificación por correo." },
+                    { t: "HTTP Request", d: "Nodo core de n8n que actúa como cliente HTTP completo para consumir cualquier API REST externa mediante peticiones GET, POST, PUT, PATCH o DELETE.", s: "Este nodo es como tu navegador web, pero controlado por n8n: puedes pedirle que vaya a cualquier dirección de internet, envíe datos y traiga la respuesta para que otros nodos la procesen.", e: "Configuras un nodo HTTP Request con método POST hacia la API de Slack, pasas en el body el mensaje que quieres publicar, y el nodo devuelve la confirmación de Slack con el ID del mensaje creado." },
+                    { t: "IF", d: "Nodo de control de flujo que evalúa una condición booleana y divide el workflow en dos ramas: una para cuando la condición es verdadera y otra para cuando es falsa.", s: "El nodo IF es como una bifurcación en un camino: dependiendo de si algo es verdad o mentira, los datos toman el camino de la izquierda o el de la derecha.", e: "Un workflow recibe formularios de contacto. El nodo IF evalúa si el campo <em>urgente</em> es verdadero: si sí, la rama 'true' envía un SMS inmediato; si no, la rama 'false' crea una tarea normal en Trello." },
+                    { t: "Ítem (Item)", d: "Unidad de datos en n8n. Los datos fluyen entre nodos como colecciones de ítems, donde cada ítem es un objeto JSON que representa un registro.", s: "Un ítem es como una ficha de una biblioteca: contiene la información de un solo registro (un contacto, una orden, un correo). Los nodos reciben una caja con muchas fichas y la procesan una por una o todas juntas.", e: "El nodo Gmail Trigger detecta 3 correos nuevos y genera 3 ítems. El siguiente nodo Filter evalúa cada ítem individualmente y solo deja pasar los 2 que tienen la etiqueta 'factura'." },
+                    { t: "JSON", d: "JavaScript Object Notation. Formato ligero de intercambio de datos basado en pares clave-valor, utilizado por n8n para representar y transmitir datos entre nodos.", s: "JSON es como un formulario digital: tiene campos con nombres y sus valores. Por ejemplo, <em>{\"nombre\": \"Ana\", \"edad\": 30}</em> es tan fácil de leer para una persona como para una máquina.", e: "Cuando el nodo HTTP Request consulta la API de un e-commerce, recibe un JSON con <em>{\"orderId\": \"123\", \"total\": 89.99, \"cliente\": \"Luis\"}</em>. El nodo Set luego extrae <em>cliente</em> para personalizar el correo de confirmación." },
+                    { t: "n8n", d: "Plataforma de automatización de flujos de trabajo de código abierto (fair-code) que permite conectar aplicaciones y servicios mediante una interfaz visual de nodos, con soporte para código personalizado en JavaScript y Python.", s: "n8n es como un director de orquesta digital: coordina que Gmail, Google Sheets, Slack, WhatsApp y cualquier otra aplicación toquen juntos en el momento correcto, sin que tengas que intervenir manualmente.", e: "Con n8n puedes crear un workflow que, cada vez que alguien llene un formulario de Google Forms, guarde la respuesta en Airtable, envíe un correo de bienvenida por Gmail y publique una notificación en un canal de Slack." },
+                    { t: "Nodo", d: "Bloque functional de un workflow en n8n que representa una acción, integración, trigger o instrucción de control de flujo.", s: "Un nodo es como una pieza de LEGO: cada pieza hace una cosa específica (enviar un correo, filtrar datos, llamar una API) y al conectarlas construyes una automatización completa.", e: "En un workflow de facturación, usas el nodo Webhook como inicio, el nodo Set para formatear los datos, el nodo Google Sheets para guardar la factura y el nodo Gmail para enviarla al cliente." },
+                    { t: "Polling", d: "Técnica de integración en la que un sistema consulta periódicamente a otro para detectar novedades. Contraste con webhooks, que son notificaciones reactivas.", s: "El polling es como revisar el buzón de tu casa cada 10 minutos para ver si llegó correo, en vez de que el cartero toque el timbre cuando llega algo. Funciona, pero consume más energía.", e: "El nodo Gmail Trigger en modo polling consulta la bandeja de Gmail cada 5 minutos. Si desde la última revisión llegaron 3 correos nuevos con el asunto 'pedido', los procesa como 3 ítems nuevos en el workflow." },
+                    { t: "Respond to Webhook", d: "Nodo de n8n que envía una respuesta HTTP personalizada (código de estado, headers y body) al sistema que activó el Webhook Trigger.", s: "Cuando alguien llama a tu workflow por webhook, este nodo es la respuesta que le devuelves, como cuando contestas una llamada y dices 'recibido, lo procesamos'. Sin él, el sistema que llamó se queda esperando.", e: "Un formulario web envía datos al webhook de n8n. Al final del workflow, el nodo Respond to Webhook devuelve un JSON <em>{\"status\": \"ok\", \"mensaje\": \"Registro guardado\"}</em> con código 200, y el formulario muestra ese mensaje al usuario." },
+                    { t: "Schedule Trigger", d: "Nodo trigger de n8n que activa el workflow de forma periódica según una programación temporal (intervalos, horarios o expresiones cron).", s: "Es como poner una alarma: le dices a n8n 'ejecuta este workflow todos los días a las 8 AM' y él lo hace automáticamente sin que nadie tenga que hacer clic.", e: "Configuras un Schedule Trigger con expresión cron <em>0 7 * * 1-5</em> (lunes a viernes a las 7 AM). El workflow se activa, consulta el dashboard de ventas y envía el resumen diario al equipo comercial por correo." },
+                    { t: "Self-hosted", d: "Modalidad de instalación en la que n8n se despliega en la infraestructura propia del usuario (servidor, VPS o máquina local) usando Docker u otros métodos.", s: "Self-hosted es como tener tu propia oficina en vez de alquilar un escritorio compartido: tienes control total, pero también eres responsable del mantenimiento y la seguridad.", e: "Instalas n8n con Docker en un VPS de Contabo. Al ser self-hosted, puedes usar credenciales de APIs internas de tu empresa que no podrían exponerse en un servicio en la nube de terceros." },
+                    { t: "Set", d: "Nodo core de n8n que permite crear, modificar o eliminar campos de los ítems de datos para transformar y estructurar la información antes de enviarla al siguiente nodo.", s: "El nodo Set es como una mesa de trabajo donde reformateas una caja: cambias el nombre de las etiquetas, añades nuevas, eliminas las que no necesitas y la dejas lista para el siguiente paso.", e: "El webhook recibe un campo llamado <em>fname</em>. Usas el nodo Set para renombrarlo a <em>nombre</em>, añadir el campo <em>fechaRegistro</em> con la fecha actual y eliminar campos internos antes de guardar en Google Sheets." },
+                    { t: "Switch", d: "Nodo de control de flujo que evalúa el valor de una variable y dirige cada ítem hacia una de múltiples ramas de salida según el caso que coincida.", s: "El nodo Switch es como un distribuidor de correo en una empresa: mira a qué departamento va cada carta y la pone en el buzón correcto, entre varios posibles destinos.", e: "Un bot recibe mensajes con el campo <em>intención</em>. El nodo Switch evalúa su valor: si es 'soporte' va a la rama del ticket, si es 'ventas' al CRM, si es 'otros' al agente humano." },
+                    { t: "Trigger", d: "Nodo especial que inicia la ejecución de un workflow en respuesta a un evento (manual, temporal, HTTP, de aplicación, etc.). Solo puede haber uno por workflow.", s: "El trigger es el 'botón de inicio' de tu automatización. Sin él, el workflow duerme. Puede ser un reloj (Schedule), una llamada externa (Webhook), un correo nuevo (Gmail Trigger), entre otros.", e: "El Webhook Trigger de tu workflow está esperando en segundo plano. Cuando el sistema de pagos notifica un cobro exitoso, ese evento activa el trigger y arranca todo el flujo de confirmación al cliente." },
+                    { t: "Webhook", d: "Endpoint HTTP generado por n8n que permite a sistemas externos iniciar la ejecución de un workflow enviando una petición HTTP con datos.", s: "Un webhook es como un timbre de puerta con dirección única: le das la URL a sistemas externos y cuando quieran decirte algo, 'tocan el timbre' enviando datos a esa dirección.", e: "Copias la URL del Webhook Trigger de n8n y la pegas en la configuración de notificaciones de Stripe. Cada vez que se procesa un pago, Stripe hace un POST a esa URL con los detalles, activando tu workflow automáticamente." },
+                    { t: "Workflow", d: "Secuencia de nodos conectados que define y ejecuta un proceso automatizado completo en n8n, desde el trigger hasta las acciones finales.", s: "Un workflow es como una receta de cocina automatizada: describe paso a paso qué debe hacerse, en qué orden y con qué ingredientes (datos), y n8n la ejecuta completa sin intervención humana.", e: "Construyes un workflow con 6 nodos: Webhook Trigger → Set (formatear) → IF (¿es cliente nuevo?) → Google Sheets (registrar) → Gmail (enviar bienvenida) → Respond to Webhook (confirmar). Al activarlo, todo ocurre en segundos." }
+                ]
+            },
+            2: {
+                title: "Glosario módulo 2",
+                desc: "Términos específicos del Módulo 2 enfocados en automatizaciones e integraciones del ecosistema de Google Workspace y manejo de autorizaciones OAuth.",
+                terms: [
+                    { t: "Attendees", d: "Campo del nodo Google Calendar que recibe un array de objetos con los emails de los participantes del evento. Google envía automáticamente la invitación al calendario de cada participante.", s: "Es la lista de invitados de una reunión. Le dices a n8n quiénes deben asistir y Google Calendar les envía la invitación a cada uno sin que tengas que hacerlo manualmente.", e: "Tu workflow crea un evento de onboarding en Google Calendar. El campo Attendees se llena con el correo del nuevo empleado y el del gerente de RRHH usando la expresión <code>[{\"email\": \"{{$json.correo}}\"}]</code>, y ambos reciben la invitación automáticamente." },
+                    { t: "Binary data", d: "Representación de archivos (PDFs, imágenes, etc.) en n8n como datos binarios dentro de un ítem. El nodo HTTP Request puede devolver datos binarios que el nodo Drive Upload puede subir directamente.", s: "Los datos binarios son el equivalente digital de un archivo físico. En vez de texto legible, n8n carga el 'peso' del archivo completo (una imagen, un PDF) para poder moverlo o subirlo a otro lugar.", e: "El nodo HTTP Request descarga un PDF de una factura externa con la opción 'Response Format: File'. El ítem resultante contiene el binario del PDF, que el siguiente nodo Google Drive Upload sube directamente a la carpeta 'Facturas 2024'." },
+                    { t: "binaryPropertyName", d: "Parámetro del nodo Google Drive Upload que indica el nombre del campo binario del ítem que contiene el archivo a subir. Por defecto es 'data'.", s: "Es la etiqueta que identifica dónde está guardado el archivo dentro del ítem. Si guardaste el archivo descargado con el nombre 'reporte', debes decirle al nodo de Drive que lo busque con ese nombre.", e: "El nodo HTTP Request guarda el archivo descargado en el campo 'pdf'. En el nodo Google Drive Upload, configuras <em>binaryPropertyName = pdf</em> para que sepa en qué campo del ítem encontrar los bytes del archivo a subir." },
+                    { t: "Client ID / Client Secret", d: "Credenciales del proyecto de Google Cloud Console usadas para iniciar el flujo de autorización OAuth 2.0. Se copian de la consola y se pegan en la configuración de credenciales de n8n.", s: "Son el 'nombre de usuario' y 'contraseña' de tu aplicación registrada en Google. Le demuestran a Google que n8n tiene permiso para actuar en nombre de tus usuarios.", e: "En Google Cloud Console creas un proyecto, habilitas la API de Gmail y descargas las credenciales OAuth. Copias el Client ID (algo como <em>123456.apps.googleusercontent.com</em>) y el Client Secret en la credencial de n8n para que pueda acceder a Gmail." },
+                    { t: "File ID", d: "Identificador único de un archivo o carpeta en Google Drive. Aparece en la URL cuando se abre el archivo en el navegador. Se usa en todas las operaciones del nodo Drive para referenciar archivos de forma inequívoca.", s: "Es el número de identidad único de un archivo en Drive. Aunque cambies el nombre del archivo, su File ID sigue siendo el mismo, así que siempre podrás encontrarlo con ese código.", e: "La URL de tu hoja de cálculo en Drive es <em>docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/edit</em>. El File ID es <em>1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms</em>. Lo pegas en el nodo Drive para que n8n siempre acceda a ese archivo exacto." },
+                    { t: "Gmail Trigger", d: "Nodo trigger de n8n que monitorea la bandeja de Gmail mediante polling y activa el workflow cuando detecta correos nuevos que cumplen los filtros configurados.", s: "Es el vigilante de tu correo. Revisa tu bandeja cada cierto tiempo y, cuando llega un correo que cumple las condiciones que definiste, dispara todo el workflow.", e: "Configuras el Gmail Trigger con el filtro <em>label:facturas</em>. Cada 5 minutos n8n revisa Gmail; cuando llega un correo con esa etiqueta, el trigger lo captura y el workflow extrae el PDF adjunto y lo sube a Drive automáticamente." },
+                    { t: "Google Cloud Console", d: "Plataforma web de Google (https://console.cloud.google.com) donde se gestionan proyectos de Google Cloud, se habilitan APIs y se crean las credenciales OAuth 2.0.", s: "Es el panel de control de los servicios de Google para desarrolladores. Desde aquí 'enciendes' las APIs que necesitas (Gmail, Drive, Calendar) y generas las llaves de acceso para que n8n pueda usarlas.", e: "Antes de conectar n8n con Google Calendar, entras a Google Cloud Console, creas un proyecto llamado 'Automatizaciones n8n', habilitas la API de Google Calendar, y generas las credenciales OAuth 2.0 con los datos de tu servidor." },
+                    { t: "Google Workspace", d: "Suite de herramientas de productividad en la nube de Google: Gmail, Drive, Calendar, Docs, Sheets, Meet y más. Antes conocida como G Suite.", s: "Es el conjunto completo de herramientas de Google para trabajar: correo, archivos, calendarios y reuniones, todo conectado bajo una misma cuenta de empresa o educación.", e: "Tu empresa usa Google Workspace. Gracias a eso, n8n puede conectarse con un solo conjunto de credenciales OAuth para mover datos entre Gmail, Google Sheets y Google Calendar en el mismo workflow." },
+                    { t: "ISO 8601", d: "Estándar internacional para representar fechas y horas. Formato: YYYY-MM-DDTHH:mm:ss.sssZ. Es el formato que requieren las APIs de Google Calendar para los campos de fecha y hora.", s: "Es la forma 'universal' de escribir fechas que entienden todas las computadoras del mundo. En vez de '15 de marzo del 2024', se escribe <em>2024-03-15T09:00:00.000Z</em> para que no haya confusiones entre países.", e: "Al crear un evento en Google Calendar desde n8n, el campo <em>Start</em> no acepta '2 de abril a las 10am'. Debes usar una expresión Luxon: <code>{{ $now.toISO() }}</code> que genera el formato correcto <em>2024-04-02T10:00:00.000-05:00</em>." },
+                    { t: "Label (Gmail)", d: "Etiqueta de Gmail que puede asignarse a un correo para clasificarlo. Los nodos Gmail de n8n pueden leer, añadir y quitar etiquetas programáticamente.", s: "Las etiquetas de Gmail son como marcadores de colores en un archivador físico. Puedes marcar un correo como 'Procesado' o 'Urgente' de forma automática para organizar tu bandeja sin esfuerzo.", e: "Al final de un workflow que procesa solicitudes de soporte, el nodo Gmail añade la etiqueta 'Ticket-Creado' al correo original. Así el equipo puede ver en Gmail cuáles solicitudes ya fueron procesadas por la automatización." },
+                    { t: "Luxon", d: "Librería de manipulación de fechas y horas usada internamente por n8n. El objeto $now en las expresiones de n8n es una instancia de Luxon DateTime con métodos para sumar días, cambiar formato, extraer partes de la fecha, etc.", s: "Luxon es el 'reloj inteligente' de n8n. Te permite no solo saber qué hora es, sino también calcular 'qué fecha será en 7 días' o 'dame solo el mes y el año' con instrucciones simples.", e: "Para crear un evento de seguimiento 3 días después de hoy, usas la expresión <code>{{ $now.plus({days: 3}).toISO() }}</code>. Luxon suma los días automáticamente y devuelve la fecha en el formato ISO que Google Calendar necesita." },
+                    { t: "OAuth 2.0", d: "Protocolo estándar de autorización que permite a n8n acceder a los servicios de Google en nombre del usuario usando tokens de acceso temporales, sin almacenar la contraseña del usuario.", s: "OAuth 2.0 es como darle a n8n una llave magnética temporal para tu oficina, en vez de tu contraseña maestra. La llave expira y puedes revocarla en cualquier momento sin cambiar tu contraseña.", e: "Cuando configuras la credencial de Google en n8n, te redirige a una pantalla de Google donde aceptas los permisos. Google le entrega a n8n un token temporal. n8n lo usa para acceder a Drive o Gmail sin que tu contraseña de Google quede almacenada en ningún lado." },
+                    { t: "Polling", d: "Técnica de integración en la que n8n consulta periódicamente la API de Gmail para detectar correos nuevos, a diferencia de los webhooks donde Google notifica a n8n de forma reactiva.", s: "El polling es como revisar tu correo físico cada hora. Si llega algo, lo ves en tu próxima revisión. Un webhook sería que el cartero toque tu timbre justo al depositar la carta.", e: "El Gmail Trigger está configurado con polling cada 2 minutos. A las 10:01 llega un correo de confirmación de pago. n8n lo detecta en la revisión de las 10:02, procesa el ítem y envía el recibo al cliente con 1 minuto de retraso máximo." },
+                    { t: "Scope (OAuth)", d: "Permisos específicos solicitados durante la autorización OAuth. Cada API de Google tiene sus propios scopes (gmail.send, drive.file, calendar.events). n8n los configura automáticamente según el tipo de nodo.", s: "Los scopes son la lista de permisos que le pides a Google cuando conectas n8n. Es como firmar un contrato donde especificas exactamente qué puede y qué no puede hacer la aplicación con tu cuenta.", e: "Al crear una credencial de Google Calendar en n8n, el sistema solicita automáticamente el scope <em>https://www.googleapis.com/auth/calendar.events</em>. Esto le permite a n8n crear y leer eventos, pero no acceder a tu Drive ni a tu Gmail." },
+                    { t: "Thread (Gmail)", d: "Hilo de conversación en Gmail que agrupa todos los mensajes de respuesta entre los mismos participantes con el mismo asunto. El nodo Gmail Reply añade un mensaje al hilo en lugar de crear un correo nuevo.", s: "Un thread es como una conversación de chat: todos los mensajes de ida y vuelta sobre el mismo tema quedan agrupados. Si respondes dentro del hilo, no creas un correo nuevo sino que continúas el mismo hilo.", e: "Tu workflow detecta un correo de soporte. Procesa la consulta con un agente de IA y usa el nodo Gmail Reply con el Thread ID del correo original para que la respuesta llegue dentro del mismo hilo de conversación del cliente." },
+                    { t: "URI de redirección", d: "URL que Google usa para enviar el código de autorización de vuelta a n8n después de que el usuario autoriza el acceso. Se configura en Google Cloud Console y debe coincidir exactamente con la URL del servidor n8n.", s: "Es la dirección de regreso que le das a Google: 'cuando el usuario acepte los permisos, mándalo de vuelta a esta URL'. Si la dirección no coincide exactamente, Google rechaza el proceso por seguridad.", e: "Tu n8n está en <em>https://n8n.miempresa.com</em>. En Google Cloud Console registras la URI de redirección como <em>https://n8n.miempresa.com/rest/oauth2-credential/callback</em>. Si cambias el dominio y olvidas actualizarla, el flujo OAuth fallará con error 400." }
+                ]
+            },
+            3: {
+                title: "Glosario módulo 3",
+                desc: "Términos específicos del Módulo 3 orientados al diseño de bases de datos relacionales, manejo de sentencias SQL avanzadas e interacción mediante Supabase.",
+                terms: [
+                    { t: "API Key", d: "Token de autenticación estático emitido por un servicio externo que se envía en cada petición HTTP (en el header o como query param) para identificar al cliente y controlar el acceso.", s: "Una API Key es como una contraseña fija que le muestras a la puerta de un servicio cada vez que entras. No expira automáticamente, así que hay que guardarla bien.", e: "Para consultar la API de Supabase desde n8n, agregas el header <em>apikey: tu_clave_supabase</em> en el nodo HTTP Request. Supabase verifica esa clave y, si es válida, devuelve los datos solicitados." },
+                    { t: "Basic Auth", d: "Mecanismo de autenticación HTTP que codifica las credenciales usuario:contraseña en Base64 y las envía en el header Authorization. Simple pero menos seguro que los tokens.", s: "Basic Auth es como mostrar tu nombre de usuario y contraseña en una tarjeta de visita codificada. Es rápido de configurar, pero si alguien intercepta la tarjeta puede decodificarla fácilmente.", e: "Al conectarte a una API interna de tu empresa desde n8n, seleccionas 'Basic Auth' en el nodo HTTP Request, ingresas el usuario y contraseña. n8n los codifica en Base64 y los envía automáticamente en el header de cada petición." },
+                    { t: "Bearer Token", d: "Token de acceso (generalmente JWT) que se envía en el header Authorization: Bearer <token> para autenticarse con una API. Es el mecanismo más común en APIs modernas.", s: "Un Bearer Token es como una pulsera de acceso VIP temporal. Mientras la tengas puesta (el token esté vigente), puedes entrar a las áreas permitidas sin identificarte cada vez.", e: "Después de autenticarte con la API de tu CRM, recibes un JWT. En los siguientes nodos HTTP Request de n8n configuras el header <em>Authorization: Bearer eyJhbGci...</em> y el CRM reconoce cada petición como tuya sin pedir contraseña de nuevo." },
+                    { t: "CRUD", d: "Acrónimo de Create, Read, Update, Delete: las cuatro operaciones básicas sobre datos persistentes en cualquier base de datos o API REST.", s: "CRUD son las cuatro acciones que puedes hacer con cualquier dato: crearlo, leerlo, modificarlo y eliminarlo. Es como las operaciones básicas de cualquier archivador: añadir, buscar, editar y borrar fichas.", e: "En tu workflow de gestión de clientes en Supabase: el nodo Insert hace el Create al registrar un nuevo cliente, el nodo Select hace el Read al consultarlo, el nodo Update lo modifica si cambia su email, y el nodo Delete lo elimina si cancela su cuenta." },
+                    { t: "Cursor (paginación)", d: "Token o identificador devuelto por una API en cada respuesta que apunta al inicio de la siguiente página de resultados. Se usa en el siguiente request para continuar la paginación.", s: "Imagina un marcador de libro: después de leer la página 50, el marcador te indica dónde continuar. El cursor hace lo mismo en una API: te dice desde dónde pedir los siguientes resultados.", e: "La API de tu CRM devuelve máximo 100 registros por petición y en la respuesta incluye <em>next_cursor: 'abc123'</em>. Tu workflow en n8n usa un loop: en cada iteración envía el cursor anterior como parámetro hasta que la API devuelva un cursor vacío, indicando que no hay más páginas." },
+                    { t: "DDL (Data Definition Language)", d: "Subconjunto de SQL para definir la estructura de la base de datos: CREATE TABLE, ALTER TABLE, DROP TABLE. El script de creación de tablas del Tema 1.3 es DDL.", s: "El DDL es el plano arquitectónico de tu base de datos. No trabaja con los datos en sí, sino con la estructura que los contendrá: las tablas, columnas y tipos de datos.", e: "Antes de usar Supabase en tu workflow, ejecutas el script DDL: <em>CREATE TABLE clientes (id UUID PRIMARY KEY, nombre TEXT, email TEXT UNIQUE, creado_en TIMESTAMPTZ DEFAULT now())</em>. Eso define el contenedor; los datos los insertará n8n después." },
+                    { t: "Execute Query", d: "Modo de operación del nodo Postgres en n8n que permite escribir SQL personalizado completo, con soporte de JOINs, subconsultas, funciones de agregación y parámetros posicionales.", s: "Es el modo 'experto' del nodo de base de datos: en vez de usar una interfaz visual para armar la consulta, escribes el SQL directamente y tienes acceso a toda la potencia del lenguaje.", e: "Necesitas un reporte que combine órdenes y clientes. Usas Execute Query con: <em>SELECT c.nombre, COUNT(o.id) as total_ordenes FROM clientes c JOIN ordenes o ON c.id = o.cliente_id WHERE o.fecha >= $1 GROUP BY c.nombre</em>, pasando la fecha de inicio como parámetro posicional." },
+                    { t: "JSONB", d: "Tipo de dato de PostgreSQL para almacenar JSON en formato binario optimizado, con soporte de indexación y consultas sobre el contenido JSON. Más eficiente que el tipo JSON simple.", s: "JSONB es como guardar un formulario no solo archivado, sino indexado: puedes buscar dentro de sus campos con la misma velocidad que en una columna normal de la tabla.", e: "Tu tabla <em>pedidos</em> tiene una columna <em>detalles JSONB</em>. Desde n8n puedes ejecutar <em>SELECT * FROM pedidos WHERE detalles->>'color' = 'rojo'</em> para filtrar pedidos por un campo dentro del JSON sin necesidad de columnas extra." },
+                    { t: "Parámetros posicionales", d: "Marcadores de posición ($1, $2, $3...) en las consultas SQL de n8n que se sustituyen por los valores reales en tiempo de ejecución, previniendo inyección SQL.", s: "Son marcadores de 'reservado de lugar' en tu SQL, como rellenar espacios en blanco en un formulario. PostgreSQL inserta los valores reales de forma segura, sin riesgo de que un dato malicioso rompa la consulta.", e: "En lugar de escribir <em>WHERE email = '{{$json.email}}'</em> (inseguro), usas <em>WHERE email = $1</em> y en el campo Query Parameters de n8n pones <em>[\"{{$json.email}}\"]</em>. PostgreSQL hace la sustitución segura y previene inyección SQL." },
+                    { t: "PostgreSQL", d: "Sistema de gestión de bases de datos relacionales (RDBMS) de código abierto, conforme al estándar SQL y con soporte de tipos de datos avanzados como JSONB, arrays, UUID y vectores.", s: "PostgreSQL es como una hoja de cálculo muy avanzada y segura: organiza tus datos en tablas con filas y columnas, permite búsquedas complejas y asegura que los datos no se corrompan.", e: "Supabase usa PostgreSQL por debajo. Desde n8n conectas el nodo Postgres con las credenciales de Supabase y ejecutas consultas SQL directas para insertar registros de usuarios, consultar estadísticas o actualizar estados de pedidos." },
+                    { t: "Rate Limit", d: "Límite impuesto por una API sobre el número de peticiones que un cliente puede realizar en un período de tiempo. Superarlo resulta en respuestas HTTP 429 (Too Many Requests).", s: "El rate limit es como el límite de velocidad en una carretera: puedes ir rápido, pero si te pasas recibes una multa (error 429) y debes esperar antes de continuar.", e: "La API de un servicio de email permite 100 peticiones por minuto. Si tu workflow procesa 200 contactos seguidos, recibirás errores 429 a partir del contacto 101. Usas un nodo Wait de 60 segundos después de cada 100 ítems para respetar el límite." },
+                    { t: "RETURNING", d: "Cláusula SQL de PostgreSQL que hace que INSERT, UPDATE y DELETE devuelvan los valores de las columnas afectadas, incluyendo columnas calculadas o con valores por defecto.", s: "RETURNING es como pedirle al banco que te entregue el recibo justo después de hacer un depósito. Te dice exactamente qué quedó guardado, incluyendo datos que el sistema calculó automáticamente (como el ID o la fecha).", e: "Ejecutas <em>INSERT INTO clientes (nombre, email) VALUES ($1, $2) RETURNING id, creado_en</em>. PostgreSQL inserta el registro y te devuelve el UUID generado automáticamente y el timestamp, que n8n usa en el siguiente nodo para enviar un correo de bienvenida con el ID del cliente." },
+                    { t: "Split Out", d: "Nodo de n8n que divide un campo de tipo array de un ítem en múltiples ítems independientes, permitiendo procesar cada elemento del array de forma individual.", s: "Imagina que recibes una caja con 10 sobres dentro. El nodo Split Out saca cada sobre de la caja y los convierte en 10 paquetes separados, cada uno con su propio recorrido por el workflow.", e: "El nodo Google Sheets devuelve un ítem con un campo <em>tags: [\"urgente\", \"cliente-vip\", \"pendiente\"]</em>. El nodo Split Out divide ese array y genera 3 ítems independientes, uno por cada etiqueta, que luego se procesan individualmente." },
+                    { t: "SQL (Structured Query Language)", d: "Lenguaje estándar para consultar y manipular datos en bases de datos relacionales. Las sentencias más usadas en n8n son SELECT, INSERT, UPDATE, DELETE e INSERT ON CONFLICT.", s: "SQL es el idioma para hablar con bases de datos. Con pocas palabras clave puedes pedirle que te muestre datos (SELECT), que los guarde (INSERT), que los modifique (UPDATE) o que los borre (DELETE).", e: "En el nodo Postgres de n8n escribes <em>SELECT nombre, email FROM clientes WHERE activo = true ORDER BY nombre</em>. Ese SQL trae todos los clientes activos ordenados alfabéticamente, y n8n los procesa como ítems para enviarles el boletín mensual." },
+                    { t: "Supabase", d: "Plataforma de base de datos como servicio (DBaaS) que ofrece PostgreSQL gestionado con interfaz web, API REST autogenerada y extensiones como pgvector. Plan gratuito disponible.", s: "Supabase es como tener una base de datos PostgreSQL profesional sin tener que instalar ni administrar nada. Entras a su web, creas las tablas y ya tienes una API lista para conectar con n8n.", e: "Creas un proyecto en Supabase, defines la tabla <em>leads</em> y copias la URL y la API Key del proyecto. En n8n conectas el nodo HTTP Request o el nodo Postgres con esas credenciales para guardar y consultar leads de tu formulario web." },
+                    { t: "Upsert", d: "Operación de base de datos que combina INSERT y UPDATE: inserta un registro si no existe o actualiza el existente si ya hay un registro con el mismo valor en la columna de conflicto. En PostgreSQL se implementa con INSERT ON CONFLICT DO UPDATE.", s: "Upsert es como actualizar tu agenda de contactos: si el número ya existe, actualizas el nombre; si no existe, lo añades nuevo. Todo en una sola operación sin verificar manualmente si ya estaba.", e: "Tu workflow sincroniza productos desde una API externa hacia Supabase. Usas <em>INSERT INTO productos (sku, nombre, precio) VALUES ($1,$2,$3) ON CONFLICT (sku) DO UPDATE SET precio = EXCLUDED.precio</em>. Si el SKU ya existe, solo actualiza el precio; si es nuevo, lo inserta." },
+                    { t: "xmax", d: "Campo interno de PostgreSQL accesible con RETURNING que vale 0 para los registros recién insertados (INSERT) y un valor distinto de 0 para los actualizados (UPDATE). Permite distinguir entre ambos casos en un Upsert.", s: "xmax es el 'indicador de novedad' de PostgreSQL. Después de un Upsert te dice si el registro fue recién creado (valor 0) o si ya existía y fue actualizado (valor distinto de 0), así puedes actuar diferente en cada caso.", e: "Ejecutas un Upsert con RETURNING xmax. En el nodo IF siguiente evalúas <em>{{$json.xmax === '0'}}</em>: si es verdadero, el registro es nuevo y envías un correo de bienvenida; si es falso, fue actualizado y solo registras el cambio en un log." }
+                ]
+            },
+            4: {
+                title: "Glosario módulo 4",
+                desc: "Términos específicos del Módulo 4 referentes al diseño de Inteligencia Artificial moderna, cadenas LLM, agentes inteligentes y flujos RAG.",
+                terms: [
+                    { t: "AI Agent", d: "Nodo de n8n que usa un LLM para razonar sobre una tarea y decide de forma autónoma qué herramientas invocar para completarla, siguiendo el ciclo ReAct.", s: "El AI Agent es como un asistente inteligente que tiene acceso a varias herramientas (búsqueda, base de datos, calculadora) y decide solo cuál usar según lo que le pidas.", e: "Configuras un AI Agent con acceso a una herramienta de búsqueda vectorial y otra de Google Calendar. Cuando el usuario pregunta '¿tengo reuniones esta semana sobre el proyecto X?', el agente consulta ambas fuentes y responde con la información combinada." },
+                    { t: "Alucinación", d: "Fenómeno en el que un LLM genera texto plausible pero factualmente incorrecto o inventado. Es el principal riesgo en sistemas de IA que requieren precisión. El RAG mitiga este riesgo al anclar las respuestas en documentos reales.", s: "Una alucinación es cuando el modelo de IA 'inventa' una respuesta que suena convincente pero es falsa. Como un estudiante que no sabe la respuesta pero escribe algo coherente para no dejar la hoja en blanco.", e: "Sin RAG, si preguntas al LLM '¿cuál es la política de devoluciones de nuestra empresa?', puede inventar una respuesta. Con RAG, el agente primero busca ese documento real en tu base de datos y solo responde con lo que encuentra ahí." },
+                    { t: "Basic LLM Chain", d: "Nodo de n8n que envía un prompt a un LLM y devuelve la respuesta. Ideal para transformaciones de texto lineales sin necesidad de herramientas.", s: "Es el nodo más directo para hablar con una IA: le mandas un texto, ella procesa y te responde. Sin herramientas, sin memoria, solo pregunta y respuesta.", e: "Tienes un workflow que recibe reseñas de clientes. Conectas un Basic LLM Chain con el prompt 'Clasifica esta reseña como positiva, negativa o neutral y extrae el producto mencionado'. El nodo devuelve la clasificación lista para guardar en Sheets." },
+                    { t: "Chunk", d: "Fragmento de texto de tamaño fijo en el que se divide un documento durante el pipeline de ingesta del RAG. El tamaño y el solapamiento de los chunks afectan directamente la calidad de la recuperación.", s: "Un chunk es como cortar un libro en páginas: divides el documento en trozos manejables para que la IA pueda buscar en porciones específicas en lugar de leer todo el libro cada vez.", e: "Al ingestar tu manual de producto de 50 páginas en Supabase, el nodo de n8n lo divide en chunks de 500 tokens con 50 de solapamiento. Cuando el cliente pregunta sobre la garantía, el sistema recupera solo el chunk que habla de ese tema." },
+                    { t: "Context Window", d: "Cantidad máxima de tokens que un LLM puede procesar en una sola petición, incluyendo el historial de conversación, el contexto RAG y la respuesta generada.", s: "La context window es la memoria de trabajo del LLM: la cantidad máxima de texto que puede 'tener en mente' al mismo tiempo. Si la conversación crece demasiado, los mensajes más antiguos desaparecen.", e: "GPT-4o tiene una context window de 128.000 tokens. En tu chatbot de soporte, el historial de conversación, el contexto RAG y la respuesta juntos deben caber ahí. Si el chat se alarga mucho, configuras el Window Buffer Memory para mantener solo los últimos 10 mensajes." },
+                    { t: "Cosine Similarity", d: "Medida de similitud entre dos vectores basada en el ángulo entre ellos. Es la métrica más usada para comparar embeddings en búsquedas vectoriales. Un valor de 1 indica vectores idénticos; 0 indica perpendiculares (sin relación).", s: "Imagina que cada texto es una flecha apuntando en una dirección del espacio. La similitud coseno mide qué tan paralelas son dos flechas: si apuntan igual (valor 1), los textos son muy similares en significado.", e: "En tu sistema RAG, la pregunta '¿cómo cancelo mi suscripción?' se convierte en un embedding (vector). Supabase calcula la similitud coseno entre ese vector y los de todos los chunks almacenados, y devuelve el chunk con valor más cercano a 1." },
+                    { t: "Embedding", d: "Representación numérica de un texto en forma de vector de alta dimensión. Textos con significados similares tienen embeddings cercanos en el espacio vectorial, lo que permite buscar por similitud semántica.", s: "Un embedding transforma texto en una lista de números que captura su significado. Textos similares producen listas de números parecidas, aunque usen palabras diferentes, lo que permite buscar por concepto y no solo por palabras exactas.", e: "Cuando un usuario escribe 'quiero cancelar mi plan', el modelo de embeddings genera un vector de 1536 números. Supabase lo compara con los embeddings de tus documentos de ayuda y encuentra el párrafo sobre 'baja de suscripción', aunque no use exactamente esas palabras." },
+                    { t: "Few-shot prompting", d: "Técnica de prompt engineering que incluye 2-5 ejemplos de pares input→output en el System Prompt para guiar el formato y el estilo de las respuestas del LLM.", s: "Es como enseñarle a alguien con ejemplos antes de pedirle que lo haga solo. En vez de solo decirle qué hacer, le muestras 3 casos concretos de cómo debe responder.", e: "En tu chatbot de soporte incluyes en el System Prompt: <em>Ejemplo 1 - Usuario: 'no funciona' → Asistente: 'Lamento escuchar eso. ¿Podrías indicarme qué producto y desde cuándo ocurre?'</em>. El LLM aprende el tono y estructura de respuesta esperados." },
+                    { t: "Gemini", d: "Familia de modelos de lenguaje de Google DeepMind (Gemini 1.5 Pro, Gemini 1.5 Flash, Gemini 2.0). Destacan por su ventana de contexto muy grande y su integración con el ecosistema de Google.", s: "Gemini es la familia de modelos de IA de Google. Son especialmente buenos manejando textos muy largos de una sola vez, lo que los hace útiles para analizar documentos extensos.", e: "Usas Gemini 1.5 Flash en un workflow de n8n para analizar PDFs de contratos de más de 100 páginas. Su gran context window te permite enviarlo completo y pedirle que extraiga todas las cláusulas de penalidad." },
+                    { t: "GPT-4o mini", d: "Modelo de OpenAI que ofrece excelente calidad a bajo costo. Es el modelo recomendado para la mayoría de las actividades del módulo por su balance costo/rendimiento.", s: "GPT-4o mini es el modelo 'eficiente': casi tan capaz como el modelo grande de OpenAI pero a una fracción del costo. Ideal para tareas repetitivas que se ejecutan miles de veces.", e: "Tu workflow clasifica 10.000 correos de soporte al mes. Usas GPT-4o mini en el Basic LLM Chain para categorizar cada uno como 'facturación', 'técnico' o 'general'. El costo es mínimo comparado con GPT-4o completo, con resultados igualmente precisos para esta tarea." },
+                    { t: "LLM (Large Language Model)", d: "Modelo de inteligencia artificial de gran escala entrenado sobre textos masivos para generar y comprender lenguaje natural. GPT-4o, Gemini y Claude son ejemplos de LLMs.", s: "Un LLM es un modelo de IA que aprendió a entender y generar texto leyendo enormes cantidades de libros, artículos y páginas web. Puede responder preguntas, resumir, traducir y mucho más.", e: "En n8n conectas el nodo OpenAI con el modelo GPT-4o. Le envías el texto de un contrato y el prompt 'extrae las fechas clave y las partes involucradas en formato JSON'. El LLM devuelve la información estructurada lista para guardar en Supabase." },
+                    { t: "Output Parser", d: "Funcionalidad del nodo Basic LLM Chain que instruye al LLM para devolver JSON válido y lo parsea automáticamente, haciendo que los campos estén disponibles en los nodos siguientes.", s: "El Output Parser es el intérprete que convierte la respuesta de texto libre del LLM en datos estructurados que n8n puede usar. Le dice al modelo exactamente qué formato JSON esperas.", e: "Activas el Output Parser en el Basic LLM Chain con el esquema <em>{nombre: string, urgencia: 'alta'|'media'|'baja', departamento: string}</em>. El LLM analiza el correo del cliente y devuelve directamente un objeto JSON con esos campos, sin texto adicional que n8n deba procesar." },
+                    { t: "pgvector", d: "Extensión de PostgreSQL que añade soporte para tipos de datos vectoriales y operaciones de búsqueda por similitud. Es la base del sistema RAG usando Supabase.", s: "pgvector añade a PostgreSQL la capacidad de guardar y buscar embeddings. Sin él, Supabase solo guardaría texto; con él, puede guardar la 'huella matemática' del significado de cada texto y buscar por similitud.", e: "Habilitas pgvector en tu proyecto de Supabase y creas una columna <em>embedding VECTOR(1536)</em> en la tabla de documentos. Cuando n8n inserta un chunk, también guarda su embedding generado por OpenAI, y Supabase puede encontrar los más similares a cualquier consulta." },
+                    { t: "RAG (Retrieval-Augmented Generation)", d: "Arquitectura de IA que combina la búsqueda de información en una base de conocimiento (retrieval) con la generación de texto de un LLM para producir respuestas fundamentadas en información real y actualizada.", s: "RAG es como permitirle a un experto consultar sus apuntes antes de responder. El sistema primero busca en tus documentos lo relevante y luego el LLM genera la respuesta basándose en eso, no en lo que memorizó.", e: "Tu chatbot de soporte usa RAG: cuando el cliente pregunta '¿cómo configuro la integración con Zapier?', n8n busca en Supabase los chunks del manual más relevantes, los pasa al LLM como contexto y este genera una respuesta precisa y actualizada con esa información." },
+                    { t: "ReAct (Reasoning + Acting)", d: "Paradigma de razonamiento que alterna ciclos de reflexión (Thought), acción con herramientas (Action), observación del resultado (Observation) y respuesta final. Es la base del AI Agent de n8n.", s: "ReAct es la forma de 'pensar' del agente de IA: primero razona qué necesita, luego actúa usando una herramienta, observa el resultado, y repite hasta tener la respuesta completa. Como un detective que sigue pistas.", e: "El usuario pide: 'reserva una sala para mañana a las 3PM si no tengo reuniones'. El AI Agent sigue ReAct: Thought: 'necesito verificar el calendario' → Action: consulta Google Calendar → Observation: 'no hay reuniones' → Action: crea el evento → respuesta final al usuario." },
+                    { t: "Session ID", d: "Identificador único que distingue una conversación de las demás en el sistema de memoria. Todos los mensajes del mismo usuario en la misma sesión deben compartir el mismo Session ID.", s: "El Session ID es como el número de mesa en un restaurante: permite que el camarero (el LLM) sepa que todos los pedidos de esa mesa son de la misma conversación y no los mezcle con los de otra.", e: "Tu chatbot de Telegram usa el <em>chatId</em> de Telegram como Session ID. Cada usuario tiene su propio chatId, así el nodo Supabase Chat Memory guarda el historial de Ana separado del de Carlos y el LLM puede responder con el contexto correcto de cada uno." },
+                    { t: "Supabase Chat Memory", d: "Nodo de n8n que almacena y recupera el historial de conversaciones en Supabase, identificando cada sesión por su Session ID. Permite memoria persistente entre reinicios.", s: "Es la memoria a largo plazo del chatbot. Guarda cada mensaje del usuario y del bot en la base de datos, así la conversación se recuerda incluso si n8n se reinicia o pasan días entre mensajes.", e: "Conectas el nodo Supabase Chat Memory al AI Agent usando el chatId de WhatsApp como Session ID. Cuando el usuario escribe 'como te decía ayer...', el agente puede leer los mensajes anteriores de esa sesión en Supabase y responder con contexto completo." },
+                    { t: "System Prompt", d: "Instrucciones de comportamiento enviadas al LLM antes del mensaje del usuario. Define el rol del agente, su tono, sus capacidades, las herramientas disponibles, las restricciones y el formato de respuesta esperado.", s: "El System Prompt es el manual de instrucciones que le das al LLM antes de que empiece a trabajar. Le dice quién es, cómo debe comportarse, qué puede y qué no puede hacer.", e: "Tu agente de soporte tiene este System Prompt: <em>'Eres Sofía, asistente de soporte de TechCorp. Responde siempre en español, de forma amable y concisa. Solo puedes responder sobre nuestros productos. Si no conoces la respuesta, di que escalarás el caso.'</em> El LLM seguirá esas reglas en toda la conversación." },
+                    { t: "Temperature", d: "Parámetro (0.0 – 2.0) que controla la aleatoriedad de las respuestas del LLM. 0 para tareas deterministas (clasificación, extracción); 0.5-0.7 para conversación natural; 0.9+ para generación creativa.", s: "La temperature es el 'nivel de creatividad' del LLM. En 0 siempre da la misma respuesta más probable (perfecto para clasificar). En valores altos es más variado y creativo, útil para generar ideas originales.", e: "Para tu workflow de clasificación de tickets usas temperature 0: siempre quieres que 'Mi app no funciona' sea categorizada como 'técnico', sin variación. Para tu generador de ideas de contenido usas 0.9 para que produzca sugerencias diversas y creativas cada vez." },
+                    { t: "Vector Store Retriever", d: "Nodo de n8n que conecta un almacén de vectores (como Supabase Vector Store) al AI Agent como herramienta, permitiendo que el agente busque en la base de conocimiento cuando lo necesite.", s: "Es el nodo que da al AI Agent acceso a tu base de conocimiento. Cuando el agente decide que necesita información de tus documentos, usa este nodo como herramienta para buscar los chunks más relevantes.", e: "Añades el Vector Store Retriever como herramienta del AI Agent, conectado a tu Supabase con los manuales de producto. El agente, al recibir una pregunta técnica, invoca automáticamente esa herramienta, recupera los 3 chunks más relevantes y los usa para responder." },
+                    { t: "Window Buffer Memory", d: "Tipo de memoria de n8n que almacena los últimos N mensajes de la conversación en RAM durante la sesión activa. Se pierde al reiniciar. Solo recomendada para desarrollo y pruebas.", s: "Es una memoria temporal y liviana: guarda los últimos mensajes en la memoria del servidor mientras el workflow corre. Si reinicias n8n, todo se borra. Útil para probar, no para producción.", e: "Durante el desarrollo de tu chatbot usas Window Buffer Memory con los últimos 10 mensajes. Te permite probar la coherencia de la conversación rápidamente. Antes de lanzarlo en producción, lo reemplazas por Supabase Chat Memory para que el historial persista." }
+                ]
+            },
+            5: {
+                title: "Glosario módulo 5",
+                desc: "Términos específicos del Módulo 5 correspondientes a la puesta en producción en servidores VPS Linux, control por SSH, contenedores Docker y pasarelas de mensajería.",
+                terms: [
+                    { t: "Bot Token", d: "Credencial única de autenticación de un bot de Telegram, con el formato numérico:alfanumérico. Generado por BotFather al crear el bot. Equivale a la contraseña del bot para acceder a la API.", s: "El Bot Token es la llave de tu bot de Telegram. Con ella, n8n puede enviar y recibir mensajes en nombre del bot. Sin esta llave, nadie puede controlar el bot.", e: "Creas el bot con BotFather y obtienes el token <em>7123456789:AAHdqTcvCH1vGWJxfSeofSs0K5PALDsaw</em>. Lo pegas en la credencial de Telegram en n8n y ya puedes enviar mensajes desde el nodo Telegram Send Message." },
+                    { t: "BotFather", d: "Bot oficial de Telegram (@BotFather) a través del cual se crean, configuran y gestionan todos los bots de Telegram, incluyendo la generación del Bot Token.", s: "BotFather es el 'registro civil' de los bots de Telegram. Es el único lugar oficial donde se crean nuevos bots y se obtienen sus credenciales de acceso.", e: "Abres Telegram, buscas @BotFather, envías el comando /newbot, eliges el nombre 'SoporteEmpresaBot' y el username 'SoporteEmpresa_bot'. BotFather te devuelve el Bot Token que pegas en n8n." },
+                    { t: "Callback Data", d: "Dato adjunto a un botón inline de Telegram que se envía al bot cuando el usuario lo pulsa. Permite identificar qué acción solicitó el usuario sin procesar texto libre.", s: "Es la etiqueta invisible de cada botón. El usuario ve el texto del botón, pero lo que llega al bot es el Callback Data, un código corto que identifica exactamente qué botón fue pulsado.", e: "Envías un mensaje con dos botones: 'Sí, confirmar' (callback_data: 'confirm_yes') y 'No, cancelar' (callback_data: 'confirm_no'). El nodo Telegram Trigger de n8n recibe ese dato y el nodo Switch enruta la acción correcta según cuál se pulsó." },
+                    { t: "Certbot", d: "Herramienta de la EFF (Electronic Frontier Foundation) que automatiza la obtención y renovación de certificados SSL gratuitos de Let's Encrypt para habilitar HTTPS.", s: "Certbot es el instalador automático de candados de seguridad para tu sitio web. Con un solo comando obtiene el certificado SSL gratuito y lo renueva automáticamente antes de que expire.", e: "Después de instalar Nginx en tu VPS, ejecutas <em>sudo certbot --nginx -d n8n.tudominio.com</em>. Certbot verifica que el dominio es tuyo, obtiene el certificado de Let's Encrypt, lo configura en Nginx y programa su renovación automática cada 90 días." },
+                    { t: "Chat Action (typing)", d: "Acción de Telegram que muestra el indicador de escritura ('...') en el chat del usuario mientras el bot procesa la respuesta. Mejora la percepción de velocidad y naturalidad.", s: "Es el indicador de 'escribiendo...' que ves en Telegram cuando alguien está redactando un mensaje. Tu bot lo activa para que el usuario sepa que está procesando su solicitud.", e: "Al inicio del workflow, antes de llamar al LLM, envías una Chat Action 'typing' con el nodo Telegram. El usuario ve los tres puntos animados mientras el agente de IA genera la respuesta, mejorando la experiencia." },
+                    { t: "Contabo", d: "Proveedor alemán de VPS con excelente relación precio/rendimiento. Sin panel gráfico, administración por SSH. Popular en la comunidad de self-hosting.", s: "Contabo es una empresa que te alquila servidores virtuales potentes y baratos. La desventaja es que solo se administran por línea de comandos SSH, no tiene interfaz visual.", e: "Contratas un VPS de Contabo con 4 vCPU, 8 GB RAM y 200 GB de disco por menos de 10€ al mes. Con acceso SSH instalas Docker, levantas n8n con docker-compose y tienes tu servidor de automatizaciones en producción." },
+                    { t: "Cron", d: "Sistema de programación de tareas en Linux que ejecuta comandos en momentos específicos. Se usa para automatizar los backups diarios de la base de datos de n8n.", s: "Cron es la agenda automática del servidor Linux. Le dices 'ejecuta este comando todos los días a medianoche' y lo hace sin falta, aunque nadie esté conectado.", e: "Agregas esta línea al crontab de tu VPS: <em>0 2 * * * docker exec n8n_postgres pg_dump -U n8n n8n > /backups/n8n_$(date +%Y%m%d).sql</em>. Cada noche a las 2 AM hace automáticamente el backup de la base de datos de n8n." },
+                    { t: "Docker Compose", d: "Herramienta para definir y gestionar aplicaciones multi-contenedor (n8n + PostgreSQL + Nginx) en un archivo YAML, simplificando el despliegue en producción.", s: "Docker Compose es como una receta de cocina para servidores: en un solo archivo YAML describes todos los servicios que necesitas (n8n, base de datos, proxy) y con un comando los levanta todos juntos.", e: "Tu archivo <em>docker-compose.yml</em> define tres servicios: n8n, postgres y nginx. Ejecutas <em>docker-compose up -d</em> en el VPS y los tres contenedores arrancan, se conectan entre sí y n8n queda disponible en tu dominio con HTTPS." },
+                    { t: "Enrutamiento inteligente", d: "Patrón de diseño para bots que clasifica la intención del mensaje con un LLM antes de decidir si responder con una FAQ, invocar el AI Agent, o escalar a un humano.", s: "Es el cerebro del bot que decide cómo manejar cada mensaje. Antes de responder, clasifica la intención: ¿es una pregunta frecuente? ¿Necesita el agente de IA? ¿Hay que pasarlo a una persona?", e: "Tu bot de WhatsApp recibe mensajes. El primer nodo llama a un Basic LLM Chain que clasifica la intención: si es 'saludo' responde automáticamente, si es 'consulta técnica' activa el AI Agent con RAG, si es 'queja grave' notifica al equipo humano por Slack." },
+                    { t: "Hostinger", d: "Proveedor de hosting con planes de VPS accesibles y panel de control en español (hPanel). Tiene datacenter en Brasil, lo que reduce la latencia para usuarios de América Latina.", s: "Hostinger es una alternativa de hosting popular en Latinoamérica. Tiene precios competitivos, panel en español y servidores en Brasil, lo que se traduce en conexiones más rápidas para usuarios de la región.", e: "Contratas el VPS básico de Hostinger con datacenter en São Paulo. Desde Chile o Colombia la latencia es mínima. Instalas Docker y despliegas n8n con SSL usando Certbot, con toda la gestión desde el hPanel en español." },
+                    { t: "Inline Keyboard", d: "Teclado de botones que se adjunta a un mensaje de Telegram. Permite al usuario seleccionar opciones pulsando botones en lugar de escribir texto libre.", s: "El Inline Keyboard convierte mensajes de texto en menús interactivos con botones. El usuario no necesita escribir nada: solo toca la opción que quiere.", e: "Tu bot de pedidos envía el mensaje '¿Qué deseas hacer?' con un Inline Keyboard de 3 botones: 'Ver mis pedidos', 'Hacer nuevo pedido', 'Hablar con soporte'. Cada botón tiene su Callback Data y el workflow de n8n reacciona según cuál se pulse." },
+                    { t: "Let's Encrypt", d: "Autoridad de certificación sin fines de lucro que proporciona certificados SSL/TLS gratuitos y automatizados para habilitar HTTPS en cualquier dominio.", s: "Let's Encrypt es quien firma el 'certificado de seguridad' de tu sitio web de forma gratuita y automática. Gracias a él, tu n8n puede usar HTTPS sin costo, protegiendo los datos en tránsito.", e: "Cuando ejecutas Certbot en tu VPS, Let's Encrypt verifica que eres el dueño de <em>n8n.tudominio.com</em>, emite el certificado SSL y Certbot lo instala en Nginx. Tu n8n queda disponible en HTTPS sin ningún costo de certificado." },
+                    { t: "Nginx", d: "Servidor web y reverse proxy de alto rendimiento. En este contexto actúa como intermediario entre internet y n8n: gestiona el SSL y redirige el tráfico al puerto interno de n8n.", s: "Nginx es el portero de tu servidor. Las visitas de internet llegan primero a Nginx, que revisa el certificado SSL y luego redirige la solicitud al puerto correcto donde corre n8n.", e: "Configuras Nginx en el VPS con un bloque de servidor para <em>n8n.tudominio.com</em>. Nginx escucha en el puerto 443 (HTTPS), descifra el SSL y redirige el tráfico al puerto 5678 donde corre n8n localmente, invisible desde internet." },
+                    { t: "Opt-out", d: "Mecanismo por el cual un usuario de WhatsApp solicita dejar de recibir mensajes del bot. En el módulo se registra en una tabla Supabase y se verifica antes de cada respuesta.", s: "El opt-out es la opción de 'darse de baja' del bot. Si el usuario escribe 'STOP' o 'No quiero más mensajes', el sistema lo registra y deja de escribirle, respetando su privacidad.", e: "Antes de cada respuesta del bot, el workflow consulta en Supabase si el número del usuario está en la tabla <em>opt_out</em>. Si está registrado, el nodo IF desvía el flujo y no envía el mensaje, cumpliendo con las políticas de WhatsApp Business." },
+                    { t: "Reverse proxy", d: "Servidor intermediario que recibe las peticiones de internet y las redirige al servidor de aplicaciones (n8n). Gestiona el SSL, los timeouts y puede añadir capas de seguridad.", s: "El reverse proxy es como la recepción de un edificio: todas las visitas pasan primero por ahí, que verifica, redirige y protege antes de dejar pasar al servidor real.", e: "Nginx actúa como reverse proxy en tu VPS. Cuando alguien llama al webhook de n8n, primero llega a Nginx, que termina el SSL, aplica límites de rate y redirige solo el tráfico válido a n8n en el puerto 5678 de la red interna de Docker." },
+                    { t: "Sandbox (Twilio)", d: "Entorno de pruebas de WhatsApp Business de Twilio. Disponible inmediatamente sin verificación de empresa. Requiere que cada usuario active el sandbox manualmente.", s: "El sandbox es el 'modo práctica' de WhatsApp con Twilio. Puedes probar tu bot enviando mensajes reales sin tener una cuenta empresarial verificada, aunque debes activarlo manualmente desde cada número de prueba.", e: "Para desarrollar tu bot de WhatsApp, envías 'join palabra-clave' al número de sandbox de Twilio desde tu celular. Eso activa el acceso. n8n recibe y envía mensajes reales a tu celular durante el desarrollo, antes de solicitar una cuenta de producción." },
+                    { t: "Twilio", d: "Plataforma de comunicaciones en la nube con APIs para SMS, llamadas y WhatsApp. Actúa como intermediario entre n8n y la API de WhatsApp Business.", s: "Twilio es el puente entre n8n y WhatsApp. Gestiona la complejidad de la API de Meta y te ofrece una API sencilla para enviar y recibir mensajes de WhatsApp desde tus workflows.", e: "Registras una cuenta en Twilio y activas el sandbox de WhatsApp. Configuras la URL del webhook de n8n en la consola de Twilio. Cada mensaje que llega a tu número de Twilio es reenviado a n8n, que lo procesa y responde a través del nodo HTTP Request hacia la API de Twilio." },
+                    { t: "UptimeRobot", d: "Servicio gratuito de monitoreo de disponibilidad web que verifica cada 5 minutos si una URL responde y envía alertas cuando detecta que el servicio está caído.", s: "UptimeRobot es el vigilante de tu servidor. Cada 5 minutos visita tu n8n para verificar que sigue funcionando. Si no responde, te envía un correo o mensaje de alerta.", e: "Registras la URL de tu n8n en UptimeRobot con verificación cada 5 minutos. Configuras alertas por email y Telegram. Si el servidor se cae, recibes una notificación en menos de 5 minutos y puedes entrar por SSH a diagnosticar el problema." },
+                    { t: "VPS (Virtual Private Server)", d: "Servidor virtual independiente alquilado a un proveedor de infraestructura. El usuario tiene acceso root completo para instalar Docker, n8n y cualquier otro software.", s: "Un VPS es como alquilar un apartamento en un edificio compartido: tienes tu espacio exclusivo y acceso total a él, aunque el edificio (el servidor físico) lo comparten varios inquilinos.", e: "Contratas un VPS con 2 vCPU y 4 GB de RAM en Hostinger. Por SSH instalas Docker, copias el docker-compose.yml con n8n y PostgreSQL, ejecutas docker-compose up y tienes tu instancia de n8n corriendo 24/7 accesible desde internet." },
+                    { t: "Ventana de 24 horas", d: "Restricción de WhatsApp Business API: el bot puede responder con contenido libre durante 24 horas desde el último mensaje del usuario. Fuera de esa ventana solo puede enviar plantillas pre-aprobadas.", s: "Es la 'licencia de conversación' de WhatsApp. Si el usuario te escribió hace menos de 24 horas, puedes responder con cualquier mensaje. Si pasaron más de 24 horas, solo puedes usar mensajes pre-aprobados por Meta.", e: "En tu workflow de seguimiento de ventas, antes de enviar un mensaje con Twilio, el nodo IF verifica si el último mensaje del cliente fue hace menos de 24 horas comparando timestamps. Si pasó más tiempo, el flujo usa una Template Message aprobada en lugar de texto libre." }
+                ]
+            }
+        };
+
+        let currentModule = 1;
+        let currentCardIdx = 0;
+        let currentQuizIdx = 0;
+        let score = 0;
+
+        // Carga inicial al cargar el DOM de la aplicación web
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            loadModuleData(currentModule);
+        });
+
+        // Alternar dinámicamente entre módulos del panel izquierdo
+        function changeModule(modNum) {
+            currentModule = modNum;
+            document.querySelectorAll('.menu-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === (modNum - 1));
+            });
+            loadModuleData(modNum);
+            switchView('glosario');
+        }
+
+        // Renderizado estructurado de los glosarios completos
+        function loadModuleData(modNum) {
+            const modData = dataGlossary[modNum];
+            document.getElementById("main-title").innerText = modData.title;
+            document.getElementById("main-description").innerText = modData.desc;
+
+            const container = document.getElementById("terms-container");
+            container.innerHTML = "";
+            
+            // Ordenamiento alfabético de la totalidad de las palabras cargadas
+            const sortedTerms = [...modData.terms].sort((a, b) => a.t.localeCompare(b.t));
+
+            sortedTerms.forEach((term, idx) => {
+                const card = document.createElement("div");
+                card.className = "term-card";
+                card.innerHTML = `
+                    <div class="term-header">
+                        <div class="term-icon"><i data-lucide="help-circle" width="18" height="18"></i></div>
+                        <h3 class="term-title">${term.t}</h3>
+                    </div>
+                    <p class="term-definition">${term.d}</p>
+                    <div class="ai-features">
+                        <button class="ai-btn" onclick="getAIHelp(${idx}, 'simple')">
+                            <i data-lucide="sparkles" width="14" height="14"></i> Explicación sencilla
+                        </button>
+                        <button class="ai-btn" onclick="getAIHelp(${idx}, 'ejemplo')">
+                            <i data-lucide="lightbulb" width="14" height="14"></i> Ver ejemplo didáctico
+                        </button>
+                    </div>
+                    <div id="ai-box-${idx}" class="ai-response-box"></div>
+                `;
+                container.appendChild(card);
+            });
+            
+            lucide.createIcons();
+            currentCardIdx = 0;
+            updateFlashcard();
+            initQuiz();
+        }
+
+        // Muestra la explicación sencilla o el ejemplo práctico del término
+        function getAIHelp(idx, type) {
+            const box = document.getElementById(`ai-box-${idx}`);
+            const sortedTerms = [...dataGlossary[currentModule].terms].sort((a, b) => a.t.localeCompare(b.t));
+            const term = sortedTerms[idx];
+            if (box.style.display === "block" && box.dataset.type === type) {
+                box.style.display = "none";
+                return;
+            }
+            box.style.display = "block";
+            box.dataset.type = type;
+            if (type === 'simple') {
+                box.innerHTML = `<strong>✨ Explicación sencilla:</strong> ${term.s}`;
+            } else {
+                box.innerHTML = `<strong>💡 Ejemplo práctico:</strong> ${term.e}`;
+            }
+        }
+
+
+
+        // Gestión de vistas internas (Tabs superiores)
+        function switchView(viewType) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('onclick').includes(viewType));
+            });
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(`section-${viewType}`).classList.add('active');
+        }
+
+        // Gestión de Tarjetas Didácticas (Flashcards)
+        function updateFlashcard() {
+            const sortedTerms = [...dataGlossary[currentModule].terms].sort((a, b) => a.t.localeCompare(b.t));
+            const card = document.getElementById("flashcard");
+            card.classList.remove("flipped");
+            
+            document.getElementById("card-term").innerText = sortedTerms[currentCardIdx].t;
+            document.getElementById("card-definition").innerText = sortedTerms[currentCardIdx].d;
+            document.getElementById("card-index").innerText = `${currentCardIdx + 1} / ${sortedTerms.length}`;
+        }
+
+        function nextCard() {
+            const sortedTerms = [...dataGlossary[currentModule].terms].sort((a, b) => a.t.localeCompare(b.t));
+            currentCardIdx = (currentCardIdx + 1) % sortedTerms.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            const sortedTerms = [...dataGlossary[currentModule].terms].sort((a, b) => a.t.localeCompare(b.t));
+            currentCardIdx = (currentCardIdx - 1 + sortedTerms.length) % sortedTerms.length;
+            updateFlashcard();
+        }
+
+        // Gestión de Autoevaluación Práctica
+        function initQuiz() {
+            currentQuizIdx = 0;
+            score = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const sortedTerms = [...dataGlossary[currentModule].terms].sort((a, b) => a.t.localeCompare(b.t));
+            const container = document.getElementById("quiz-box");
+            
+            if (currentQuizIdx >= sortedTerms.length) {
+                container.innerHTML = `
+                    <div class="quiz-results">
+                        <i data-lucide="trophy" width="50" height="50" style="color: var(--color-amarillo); margin-bottom: 16px;"></i>
+                        <h4>¡Felicidades, completaste la actividad!</h4>
+                        <p>Tu puntuación final es de <strong>${score} de ${sortedTerms.length}</strong> aciertos técnicos.</p>
+                        <button class="reset-btn" onclick="initQuiz()">Volver a intentar</button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const currentTerm = sortedTerms[currentQuizIdx];
+            
+            // Creación limpia de alternativas mezcladas
+            let options = [currentTerm.d];
+            let distractors = sortedTerms.filter(t => t.t !== currentTerm.t).map(t => t.d);
+            distractors = distractors.sort(() => 0.5 - Math.random()).slice(0, 2);
+            options = options.concat(distractors).sort(() => 0.5 - Math.random());
+
+            container.innerHTML = `
+                <div class="quiz-progress">Pregunta técnica ${currentQuizIdx + 1} de ${sortedTerms.length}</div>
+                <div class="quiz-question">¿Cuál es el significado correcto asignado a: <strong>"${currentTerm.t}"</strong>?</div>
+                <div class="quiz-options">
+                    ${options.map(opt => `<button class="option-btn" onclick="checkQuizAnswer('${opt.replace(/'/g, "\\'")}', '${currentTerm.d.replace(/'/g, "\\'")}')">${opt}</button>`).join('')}
+                </div>
+            `;
+        }
+
+        function checkQuizAnswer(selected, correct) {
+            if (selected === correct) {
+                score++;
+                alert("¡Excelente! Respuesta conceptual correcta.");
+            } else {
+                alert("Incorrecto. Revisa el listado principal de términos.");
+            }
+            currentQuizIdx++;
+            renderQuizQuestion();
+        }
+    </script>
+</body>
+</html>
